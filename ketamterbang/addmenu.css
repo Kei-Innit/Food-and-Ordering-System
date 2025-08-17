@@ -1,0 +1,262 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f1f1;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+
+/* Header */
+.full-width {
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+    margin-bottom: 20px;
+}
+
+.header-box {
+    background: rgba(255, 255, 255, 0.85); /* ✅ Light semi-transparent background */
+    padding: 10px 20px; /* ✅ Extra spacing around text */
+    border-radius: 12px; /* ✅ Rounded edges for sign effect */
+    border: 2px solid #66b3ff; /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px #0056b3; /* Extra deco for 3d effect */ 
+    display: inline-block; /* ✅ Ensures the sign is only as wide as its content */
+    display: flex;
+    text-align: center;
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #007BFF;
+}
+
+
+
+/* Upload Mode Selector */
+.upload-mode-selector {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.toggle-btn {
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    background-color: #ddd;
+    color: #333;
+    font-weight: bold;
+    margin: 0 5px;
+    transition: 0.3s;
+    border-radius: 10px;
+
+}
+
+/* Single Upload Button - Yellow */
+#single-btn {
+    background-color: #fdd835; /* Yellow */
+    color: black;
+}
+
+/* Batch Upload Button - Red */
+#batch-btn {
+    background-color: #e53935; /* Red */
+    color: white;
+}
+
+/* Active Button Effects */
+#single-btn.active {
+    background-color: #ffeb3b; /* Brighter Yellow */
+    box-shadow: 0 0 10px rgba(255, 235, 59, 0.8);
+}
+
+#batch-btn.active {
+    background-color: #ff0000; /* Brighter Red */
+    box-shadow: 0 0 10px rgba(255, 36, 36, 0.887);
+}
+
+/* Hide elements */
+.hidden {
+    display: none;
+}
+
+
+/* Add Menu Container */
+.add-menu-container {
+    background: white;
+    width: 900px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+    scrollbar-width: none; /* ✅ Hides scrollbar on Firefox */
+    -ms-overflow-style: none; /* ✅ Hides scrollbar on Internet Explorer/Edge */
+}
+
+/* Add Menu Header */
+.add-menu-header {
+    background: #FF5A5F;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* Input Groups */
+.input-group {
+    margin: 15px 0;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.input-group input, 
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* For food desc*/
+.input-group textarea {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    resize: none; /* Prevents resizing it */
+    height: 90px;
+}
+
+
+
+/* Image Upload */
+.image-upload {
+    text-align: left;
+    margin: 15px 0;
+}
+
+.image-upload input {
+    display: none;
+}
+
+.image-upload label {
+    display: block;
+    background: #FF5A5F;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Image Preview Box */
+.image-preview {
+    width: 400px;
+    height: 380px; /* Adjust preview box height */
+    background: #f4f4f4;
+    border: 2px dashed #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px auto;
+    font-size: 14px;
+    color: #777;
+    border-radius: 5px;
+    overflow: hidden; /* ✅ Ensures no image overflow */
+    position: relative;
+}
+
+/* Image inside preview box */
+.image-preview img {
+    max-width: 100%; /* ✅ Ensures image does not exceed box width */
+    max-height: 100%; /* ✅ Ensures image does not exceed box height */
+    object-fit: contain; /* ✅ Keeps full image visible inside the box */
+}
+
+
+/* Submit Button */
+.add-menu-btn {
+    background: #FF5A5F;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.add-menu-btn:hover {
+    background: #e0484c;
+}
+
+.add-menu-container::-webkit-scrollbar {
+    display: none; /* ✅ Hides scrollbar on Chrome, Safari, Edge */
+}
+
+
+.upload-container{
+    background: white;
+    width: 900px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+    max-height: 90vh;
+}
+
+
+.footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 20px;
+    position: relative; /* ✅ Fixes overlap by placing it within normal flow */
+    text-align: center;
+}

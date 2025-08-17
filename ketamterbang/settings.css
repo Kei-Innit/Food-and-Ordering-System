@@ -1,0 +1,217 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Header */
+.full-width {
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+    margin-bottom: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f1f1;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 0;
+}
+
+
+.header-box {
+    background: rgba(255, 255, 255, 0.85); /* ✅ Light semi-transparent background */
+    padding: 10px 20px; /* ✅ Extra spacing around text */
+    max-width: 360px;
+    width: 100%; /* ✅ Full width for responsiveness */
+    white-space: nowrap; /* ✅ Prevents text wrapping */
+    text-overflow: ellipsis; /* ✅ Adds ellipsis for overflow text */
+    border-radius: 12px; /* ✅ Rounded edges for sign effect */
+    border: 2px solid rgba(255, 76, 76, 0.704); /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */ 
+    display: flex; /* ✅ Ensures the sign is only as wide as its content */
+    align-items: center; /* ✅ Centers content vertically */
+    justify-content: center; /* ✅ Centers content horizontally */
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff0303;
+}
+
+
+/* Circle buttons container */
+.header-buttons {
+    display: flex;
+    gap: 10px; /* Even spacing between buttons */
+    flex-wrap: nowrap;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+    z-index: 10;
+}
+
+/* Circle buttons */
+.circle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid rgba(255, 76, 76, 0.704);
+    box-shadow: 0 3px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */
+    color: #ff0303;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.circle-btn:hover {
+    opacity: 0.5;
+}
+
+
+/* Settings Container */
+.settings-container {
+    width: 50%;
+    margin: 10px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 3px solid rgb(255, 0, 0);
+    box-shadow: 0 6px 0.5px rgba(204, 20, 20, 0.827);
+    text-align: center;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 15px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 5px;
+}
+
+
+.setting-item label {
+    font-weight: bold;
+    width: 30%;
+    text-align: left;
+}
+
+
+.setting-item span, .setting-item input {
+    width: 60%;
+    text-align: left;
+}
+
+
+.hidden {
+    display: none;
+}
+
+
+.toggle-password {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+.user-id {
+    color: gray;
+    opacity: 0.7;
+}
+
+
+/* Editable fields */
+.setting-item input.editable {
+    background: #fdfdfd;
+    border: 2px solid #007bff;
+    padding: 8px;
+    border-radius: 4px;
+    transition: all 0.2s ease-in-out;
+}
+
+.setting-item input:disabled {
+    border: none;
+}
+
+
+/* Disabled fields */
+.setting-item input {
+    border: none;
+    background: transparent;
+    outline: none;
+}
+
+
+
+#editButton {
+    background: #007bff;
+    color: white;
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+
+#saveButton {
+    background: #28a745;
+    color: white;
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+
+#cancelButton{
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+.footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 20px;
+    position: relative; /* ✅ Fixes overlap by placing it within normal flow */
+    text-align: center;
+}

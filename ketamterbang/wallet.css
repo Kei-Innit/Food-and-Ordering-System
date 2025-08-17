@@ -1,0 +1,185 @@
+/* General Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.full-width {
+    width: 100vw; /* Full viewport width */
+    max-width: 100%; /* Ensure it never shrinks */
+    margin: 0; /* Remove any centering */
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f1f1;
+    padding: 10px;
+    border-radius: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+.header-box {
+    background: rgba(255, 255, 255, 0.85); /* ✅ Light semi-transparent background */
+    padding: 10px 20px; /* ✅ Extra spacing around text */
+    max-width: 360px;
+    width: 100%; /* ✅ Full width for responsiveness */
+    white-space: nowrap; /* ✅ Prevents text wrapping */
+    text-overflow: ellipsis; /* ✅ Adds ellipsis for overflow text */
+    border-radius: 12px; /* ✅ Rounded edges for sign effect */
+    border: 2px solid rgba(255, 76, 76, 0.704); /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */ 
+    display: flex; /* ✅ Ensures the sign is only as wide as its content */
+    align-items: center; /* ✅ Centers content vertically */
+    justify-content: center; /* ✅ Centers content horizontally */
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff0303;
+}
+
+/* Circle buttons container */
+.header-buttons {
+    display: flex;
+    gap: 10px; /* Even spacing between buttons */
+    flex-wrap: nowrap;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    
+}
+
+/* Circle buttons */
+.circle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid rgba(255, 76, 76, 0.704);
+    box-shadow: 0 3px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */
+    color: #ff0303;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.circle-btn:hover {
+    opacity: 0.5;
+}
+
+
+
+/* Wallet Container */
+.wallet-container {
+    background: white;
+    width: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: center;
+    position: fixed;
+    left: 50%;
+    transform: translate(-50%, 90%);
+    margin: 0 auto;
+    border: 3px solid rgb(255, 0, 0);
+    box-shadow: 0 6px 0.5px rgba(204, 20, 20, 0.827);
+    
+}
+
+/* Wallet Header */
+.wallet-header {
+    background: #FF5A5F;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px;
+    border-top-left-radius: 0.2px;
+    border-top-right-radius: 0.2px;
+}
+
+/* Wallet Content */
+.wallet-content {
+    padding: 20px;
+}
+
+.balance-text {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Balance Box */
+.balance-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #f4f4f4;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Currency */
+.currency {
+    color: #333;
+}
+
+/* Amount */
+.amount {
+    flex-grow: 1;
+    text-align: center;
+    color: #333;
+}
+
+/* Top-Up Button */
+.top-up-btn {
+    background: #FF5A5F;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.top-up-btn:hover {
+    background: #e0484d;
+}
+
+.footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    position: relative; /* ✅ Fixes overlap by placing it within normal flow */
+    text-align: center;
+}
+
+

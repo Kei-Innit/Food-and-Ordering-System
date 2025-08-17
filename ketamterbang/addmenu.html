@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Menu - Admin</title>
+    <link rel="stylesheet" href="addmenu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="full-width">
+        <div class="header-box">
+            <a href="./homemenu.php">
+                <div class="logo">Restoran Ketam Udara - Admin Panel</div>
+            </a>
+        </div>
+        
+    </header>
+
+
+    <div class="upload-mode-selector">
+        <button id="single-btn" class="toggle-btn active" onclick="switchUploadMode('single')">📌Tambah Menu Baharu</button>
+        <button id="batch-btn" class="toggle-btn" onclick="switchUploadMode('batch')">📂 Tambah 'Batch' Menu</button>
+    </div>
+
+
+
+    <!-- Add Menu Container -->
+    <div class="add-menu-container" id="single-upload">
+        <div class="add-menu-header">
+            <i class="fa-solid fa-calendar-plus"></i>
+            Tambah Menu Baharu
+        </div>
+
+        <form action="upload_menu.php" method="POST" enctype="multipart/form-data">
+            <!-- Image Upload & Preview -->
+            <div class="image-upload">
+                <label for="food-image">
+                    <i class="fa-solid fa-image"></i>
+                     Pilih Gambar
+                </label>
+                <input type="file" id="food-image" name="imej_url" accept="image/*" onchange="previewImage(event)">
+                <div class="image-preview" id="image-preview">Tiada Gambar Dipilih</div>
+            </div>
+
+            <!-- Food Name -->
+            <div class="input-group">
+                <label for="food-name">
+                    <i class="fa-solid fa-tag"></i>
+                    Nama Hidangan
+                </label>
+                <input type="text" id="food-name" name="nama_menu" placeholder="Nama Menu" required>
+            </div>
+
+            <!-- Category Dropdown -->
+            <div class="input-group">
+                <label for="food-category">
+                    <i class="fa-solid fa-folder-open"></i>
+                    Kategori
+                </label>
+                <select id="food-category" name="category" required>
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="Hot Offer">🔥 Tawaran Hebat</option>
+                    <option value="Tummy Filling">🍛 Makanan Berat</option>
+                    <option value="Multiracial Dish">🥢 Masakan Serantau</option>
+                    <option value="Ala Carte">🍽️ Menu Ala Carte</option>
+                    <option value="Western">🥩 Masakan Barat</option>
+                    <option value="Beverage">🍹 Minuman</option>
+                </select>
+            </div>
+
+
+            <!-- Description Input -->
+            <div class="input-group">
+                <label for="food-desc">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    Keterangan
+                </label>
+                <textarea id="food-desc" name="desc_menu" placeholder="Keterangan Menu..." rows="3" required></textarea>
+            </div>
+
+
+            <!-- Price Input -->
+            <div class="input-group">
+                <label for="food-price">
+                    <i class="fa-solid fa-money-bill"></i>
+                    Harga (RM)
+                </label>
+                <input type="number" id="food-price" name="harga" placeholder="Harga Menu" step="0.01" required>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="add-menu-btn">Tambah Menu</button>
+        </form>
+        <p class="footer">© Hak Cipta Wakdi Culinary Dominion</p>
+    </div>
+
+
+
+
+
+    <div class="upload-container hidden" id="batch-upload">
+        <div class="add-menu-header">
+            <i class="fa-solid fa-file-upload"></i> Batch Upload Menu
+        </div>
+        <form action="batch_upload_menu.php" method="POST" enctype="multipart/form-data">
+            <div class="input-group">
+                <label for="batch-file">
+                    <i class="fa-solid fa-file-import"></i>
+                    Pilih Fail txt
+                </label>
+                <input type="file" id="batch-file" name="batch_file" accept=".txt" required>
+            </div>
+            <p>📌 Pastikan data disusun mengikut format : Nama Menu | Harga | Nama Imej (di dalam folder img) | Id Kategori | Keterangan.</p>
+            <p>📌 Pastikan setiap data diselangani dengan ' | '</p>
+    
+            <button type="submit" class="add-menu-btn">Tambah Batch</button>
+        </form>
+        <p class="footer">© Hak Cipta Wakdi Culinary Dominion</p>
+    </div>
+
+    <script>
+
+
+
+        function switchUploadMode(mode) {
+            const singleUpload = document.getElementById("single-upload");
+            const batchUpload = document.getElementById("batch-upload");
+            const singleBtn = document.getElementById("single-btn");
+            const batchBtn = document.getElementById("batch-btn");
+
+            if (mode === "single") {
+                singleUpload.classList.remove("hidden");
+                batchUpload.classList.add("hidden");
+                singleBtn.classList.add("active");
+                batchBtn.classList.remove("active");
+            } else {
+                batchUpload.classList.remove("hidden");
+                singleUpload.classList.add("hidden");
+                batchBtn.classList.add("active");
+                singleBtn.classList.remove("active");
+            }
+        }
+
+
+
+
+
+        function previewImage(event) {
+            const previewBox = document.getElementById('image-preview');
+            const file = event.target.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function () {
+                    // Create an image element
+                    const img = new Image();
+                    img.src = reader.result;
+                    img.onload = function () {
+                        // Create a canvas to resize the image
+                        const canvas = document.createElement("canvas");
+                        const ctx = canvas.getContext("2d");
+
+                        // Set canvas size to 800x800
+                        const maxSize = 800;
+                        let width = img.width;
+                        let height = img.height;
+
+                        // Resize maintaining aspect ratio
+                        if (width > height) {
+                            height = (height / width) * maxSize;
+                            width = maxSize;
+                        } else {
+                            width = (width / height) * maxSize;
+                            height = maxSize;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+
+                        // Draw resized image on canvas
+                        ctx.drawImage(img, 0, 0, width, height);
+                        
+                        // Convert canvas to image and display in preview box
+                        previewBox.innerHTML = `<img src="${canvas.toDataURL("image/png")}" alt="Preview Image">`;
+                    };
+                };
+                reader.readAsDataURL(file);
+            } else {
+                previewBox.innerHTML = "Tiada Gambar Dipilih";
+            }
+        }
+
+        
+    </script>
+
+</body>
+</html>

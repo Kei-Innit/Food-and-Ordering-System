@@ -1,0 +1,366 @@
+/* General Styles */
+
+html {
+    overflow-x: hidden;
+    scrollbar-width: none; /* ✅ Hides scrollbar in Firefox */
+    -ms-overflow-style: none; /* ✅ Hides scrollbar in IE/Edge */
+}
+
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar {
+    display: none; /* ✅ Hides scrollbar in Chrome & Safari */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto; /* ✅ Allows vertical scrolling but prevents horizontal */
+    scrollbar-width: none; /* ✅ Hides scrollbar in Firefox */
+    -ms-overflow-style: none; /* ✅ Hides scrollbar in IE/Edge */
+}
+
+body::-webkit-scrollbar {
+    display: none; /* ✅ Hides scrollbar in Chrome, Safari */
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f1f1;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+/* Header */
+.full-width {
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+    margin-bottom: 20px;
+}
+
+.header-box {
+    background: rgba(255, 255, 255, 0.85); /* ✅ Light semi-transparent background */
+    padding: 10px 20px; /* ✅ Extra spacing around text */
+    max-width: 360px;
+    width: 100%; /* ✅ Full width for responsiveness */
+    white-space: nowrap; /* ✅ Prevents text wrapping */
+    text-overflow: ellipsis; /* ✅ Adds ellipsis for overflow text */
+    border-radius: 12px; /* ✅ Rounded edges for sign effect */
+    border: 2px solid rgba(255, 76, 76, 0.704); /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */ 
+    display: flex; /* ✅ Ensures the sign is only as wide as its content */
+    align-items: center; /* ✅ Centers content vertically */
+    justify-content: center; /* ✅ Centers content horizontally */
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff0303;
+}
+
+
+/* Circle buttons container */
+.header-buttons {
+    display: flex;
+    gap: 10px; /* Even spacing between buttons */
+    flex-wrap: nowrap;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+    
+}
+
+/* Circle buttons */
+.circle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid rgba(255, 76, 76, 0.704);
+    box-shadow: 0 3px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */
+    color: #ff0303;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.circle-btn:hover {
+    opacity: 0.5;
+}
+
+
+
+/* History Wrapper (Container for Order Listings) */
+.history-wrapper {
+    width: 90%; /* ✅ Makes the container responsive */
+    max-width: 1100px;
+    overflow-x: hidden; /* ✅ Prevents horizontal scroll */
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    border: 3px solid rgb(255, 0, 0);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+    scrollbar-width: none; /* ✅ Hides scrollbar in Firefox */
+}
+
+.history-wrapper::-webkit-scrollbar {
+    display: none; /* ✅ Hides scrollbar in Chrome, Safari */
+}
+
+/* Order History Title */
+.history-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+    background: #FF5A5F;
+    padding: 15px;
+    width: 95%; /* ✅ Matches container width */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Order History Container */
+#order-history-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    scrollbar-width: none; /* ✅ Hides scrollbar on Firefox */
+    -ms-overflow-style: none; /* ✅ Hides scrollbar on Internet Explorer/Edge */
+}
+
+/* Order History List */
+.history-list {
+    padding: 20px;
+}
+
+/* Individual Order Item */
+.history-item {
+    background: #f8f8f8;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 3px solid rgb(255, 0, 0);
+    box-shadow: 0 6px 0.5px rgba(204, 20, 20, 0.827);
+    text-align: left;
+    width: 100%; /* ✅ Allow it to shrink */
+    max-width: 1000px; /* ✅ Prevent overflow */
+    overflow-x: hidden; /* ✅ Prevents horizontal overflow */
+
+}
+
+
+/* If history is empty */
+.empty-history {
+    text-align: center;
+    font-size: 18px;
+    color: gray;
+    margin-top: 20px;
+}
+
+
+/* User ID */
+.user-id {
+    font-weight: bold;
+    font-size: 16px;
+    color: #000000;
+    margin-bottom: 5px;
+}
+
+/* Order ID */
+.order-id {
+    font-weight: bold;
+    font-size: 16px;
+    color: #cc0000;
+    margin-bottom: 5px;
+}
+
+
+/* Order Info (Date & Status & Type) */
+.order-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+
+.order-meta {
+    display: flex;
+    flex-direction: column; /* ✅ Stack Date & Type only */
+    align-items: flex-start; /* ✅ Align text to left */
+}
+
+
+
+/* Order Status Colors */
+.order-status {
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.complete {
+    background: #4CAF50;
+    color: white;
+}
+
+.pending {
+    background: #FFC107;
+    color: black;
+}
+
+.cancelled {
+    background: #F44336;
+    color: white;
+}
+
+/* Order Details */
+.order-details {
+    font-size: 16px;
+    margin-bottom: 5px;
+    overflow: hidden;
+}
+
+/* Order Total */
+.order-total {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+}
+
+/* View Receipt Button */
+.view-receipt {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: #ff3b3f;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.1s ease-in-out;
+}
+
+.view-receipt:hover {
+    background: #cc3235;
+}
+
+/* Admin Control Buttons */
+.admin-controls {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.mark-complete {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.mark-complete:hover {
+    background-color: #388E3C;
+}
+
+.cancel-order {
+    background-color: #F44336;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.cancel-order:hover {
+    background-color: #D32F2F;
+}
+
+label {
+    margin-right: 5px;
+    font-weight: bold;
+}
+
+
+.filter-container {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+#orderFilter, #filterButton {
+    padding: 8px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+
+#filterButton {
+    background-color: #ff3b3f;
+    color: white;
+    font-weight: bold;
+    border: none;
+    transition: 0.3s;
+}
+
+#filterButton:hover {
+    background-color: #cc3235;
+}
+
+.footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 2px;
+    position: relative; /* ✅ Fixes overlap by placing it within normal flow */
+    text-align: center;
+}

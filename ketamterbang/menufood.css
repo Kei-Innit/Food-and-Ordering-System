@@ -1,0 +1,159 @@
+/* General Styles */
+
+html {
+    overflow-x: hidden;
+    scrollbar-width: none; /* ✅ Hides scrollbar in Firefox */
+    -ms-overflow-style: none; /* ✅ Hides scrollbar in IE/Edge */
+}
+
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar {
+    display: none; /* ✅ Hides scrollbar in Chrome & Safari */
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+.full-width {
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+    margin-bottom: 20px; /* ✅ Pushes content below header */
+}
+
+
+.header-box {
+    background: rgba(255, 255, 255, 0.85); /* ✅ Light semi-transparent background */
+    padding: 10px 20px; /* ✅ Extra spacing around text */
+    max-width: 360px;
+    width: 100%; /* ✅ Full width for responsiveness */
+    white-space: nowrap; /* ✅ Prevents text wrapping */
+    text-overflow: ellipsis; /* ✅ Adds ellipsis for overflow text */
+    border-radius: 12px; /* ✅ Rounded edges for sign effect */
+    border: 2px solid rgba(255, 76, 76, 0.704); /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */ 
+    display: flex; /* ✅ Ensures the sign is only as wide as its content */
+    align-items: center; /* ✅ Centers content vertically */
+    justify-content: center; /* ✅ Centers content horizontally */
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff0303;
+}
+
+/* Circle buttons container */
+.header-buttons {
+    display: flex;
+    gap: 10px; /* Even spacing between buttons */
+    flex-wrap: nowrap;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    
+}
+
+/* Circle buttons */
+.circle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid rgba(255, 76, 76, 0.704);
+    box-shadow: 0 3px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */
+    color: #ff0303;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.circle-btn:hover {
+    opacity: 0.5;
+}
+
+
+/* Categories */
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.category-btn {
+    background: #ff9999; /* Light red */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.selected {
+    background: #ff1b1b; /* Darker red when selected */
+}
+
+/* Food List */
+.food-list {
+    width: 90%;
+    max-width: 500px; /*Keeps the food list from stretching too wide */
+    margin-top: 15px; /*Pushes food list down */
+}
+
+.food-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* ✅ Only 2 columns now: Name | Price */
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+
+
+.food-name {
+    font-weight: bold;
+}
+
+.food-price {
+    color: #ff4d4d;
+    text-align: right; /* ✅ Forces text to align right */
+    justify-self: end; /* ✅ Ensures price sticks to the edge */
+    width: 100%; /* ✅ Expands price column to push it to the right */
+}
+
+

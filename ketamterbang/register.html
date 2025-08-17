@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Masuk</title>
+    <link rel="stylesheet" href="registerstyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="full-width">
+            <div class="header-box">
+                <a href="./homemenu.php">
+                    <div class="logo">Restoran Ketam Udara</div>
+                </a>
+                
+            </div>
+        </header>
+
+        <div class="form-wrapper">
+            <div class="form-box">
+                <h2>DAFTAR</h2>
+                <hr>
+                <form id="register-form" action="./register.php" method="POST">
+                    <div class="input-group">
+                        <span>
+                            <i class="fa-solid fa-user-tag"></i>
+                        </span>
+                        <input type="text" name="nama_pgna" placeholder="Nama Pengguna" required>
+                    </div>
+                    <div class="input-group">
+                        <span>
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+                        <input type="text" name="no_tel" placeholder="Nombor Telefon" required>
+                    </div>
+                    <div class="input-group">
+                        <span>
+                            <i class="fa-solid fa-key"></i>
+                        </span>
+                        <input type="password" name="pwd" placeholder="Kata Laluan" required>
+                    </div>
+                    <button type="submit" class="btn">DAFTAR</button>
+                </form>
+                <p>atau</p>
+                <a href="./login.html" class="login-link">Log Masuk</a>
+        </div>
+    </div>
+
+
+    <script>
+        // Handle form submission
+        document.getElementById('register-form').addEventListener('submit', async function(event) {
+            event.preventDefault();
+
+            // Get form data
+            var nama_pgna = document.getElementsByName('nama_pgna')[0].value;
+            var no_tel = document.getElementsByName('no_tel')[0].value;
+            var pwd = document.getElementsByName('pwd')[0].value;
+
+            //  Username validation
+            if (nama_pgna.length < 3 || nama_pgna.length > 50) {
+                alert("❌ Nama pengguna mesti antara 3 hingga 50 aksara.");
+                return;
+            }
+
+            //  Phone number length + pattern check
+            const phonePattern = /^[0-9\- ]+$/;
+            if (no_tel.length < 3 || no_tel.length > 15) {
+                alert("❌ Nombor telefon mesti antara 3 hingga 15 aksara.");
+                return;
+            }
+            if (!phonePattern.test(no_tel)) {
+                alert("❌ Nombor telefon hanya boleh mengandungi angka, dash (-), dan ruang.");
+                return;
+            }
+
+            //  Password length check
+            if (pwd.length < 8 || pwd.length > 25) {
+                alert("❌ Kata laluan mesti antara 8 hingga 25 aksara.");
+                return;
+            }
+
+
+            // Send form data to server
+            var response = await fetch('./register.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'nama_pgna=' + nama_pgna + '&no_tel=' + no_tel + '&pwd=' + pwd
+            });
+
+            // Handle server response
+            try {
+                var data = await response.json();
+                var message = data.message;
+                var messageType = data.message_type;
+
+                // Display alert
+                if (messageType === 'success') {
+                    alert(message);
+                    // Redirect to login page
+                    window.location.href = './homemenu.php';
+                } else {
+                    alert(message);
+                }
+            } catch (error) {
+                alert("❌ Pendaftaran gagal. Sila cuba lagi.");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,227 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.full-width {
+    width: 100vw; /* Full viewport width */
+    max-width: 100%; /* Ensure it never shrinks */
+    margin: 0; /* Remove any centering */
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+}
+
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f1f1;
+    padding: 10px;
+    border-radius: 10px;
+    position: relative;
+    z-index: 10;
+}
+
+.header-box {
+    background: rgba(255, 255, 255, 0.85); /* ✅ Light semi-transparent background */
+    padding: 10px 20px; /* ✅ Extra spacing around text */
+    max-width: 360px;
+    width: 100%; /* ✅ Full width for responsiveness */
+    white-space: nowrap; /* ✅ Prevents text wrapping */
+    text-overflow: ellipsis; /* ✅ Adds ellipsis for overflow text */
+    border-radius: 12px; /* ✅ Rounded edges for sign effect */
+    border: 2px solid rgba(255, 76, 76, 0.704); /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */ 
+    display: flex; /* ✅ Ensures the sign is only as wide as its content */
+    align-items: center; /* ✅ Centers content vertically */
+    justify-content: center; /* ✅ Centers content horizontally */
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff0303;
+}
+
+/* Circle buttons container */
+.header-buttons {
+    display: flex;
+    gap: 10px; /* Even spacing between buttons */
+    flex-wrap: nowrap;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    
+}
+
+/* Circle buttons */
+.circle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid rgba(255, 76, 76, 0.704);
+    box-shadow: 0 3px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */
+    color: #ff0303;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.circle-btn:hover {
+    opacity: 0.5;
+}
+
+
+
+/* Top Up Container */
+.topup-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 50%);
+    margin-top: 0; /* Remove extra spacing */
+    background: white;
+    width: 400px;
+    border-radius: 10px;
+    border: 3px solid rgb(255, 0, 0);
+    box-shadow: 0 6px 0.5px rgba(204, 20, 20, 0.827);
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Top Up Header */
+.topup-header {
+    background: #FF5A5F;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+/* Top Up Options */
+.topup-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.amount-btn {
+    background: #f1f1f1;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.amount-btn:hover {
+    background: #ddd;
+}
+
+.amount-btn.selected {
+    background: #FF5A5F;
+    color: white;
+}
+
+/* Proceed Button */
+.proceed-btn {
+    background: #FF5A5F;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.proceed-btn:hover {
+    background: #e0484c;
+}
+
+/* Modal Background (Overlay) */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0; /* ✅ Ensures it covers the full screen */
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5); /* ✅ Ensures full-screen overlay */
+    justify-content: center;
+    align-items: center;
+}
+
+/* Centered & Styled Modal */
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3); /* ✅ Enhanced shadow for depth */
+    text-align: center;
+    width: 90%;
+    max-width: 500px; /* ✅ Better sizing */
+    font-size: 18px;
+    position: relative;
+    transform: none;
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* User ID Styling */
+.user-id-text {
+    font-size: 16px;
+    color: gray;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* Spacing for the message */
+#modalMessage {
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+.footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 15px;
+    position: relative; /* ✅ Fixes overlap by placing it within normal flow */
+    text-align: center;
+}

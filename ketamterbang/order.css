@@ -1,0 +1,385 @@
+/* General Styles */
+
+html {
+    overflow: auto;
+    scrollbar-width: none; /* ✅ Hides scrollbar in Firefox */
+    -ms-overflow-style: none; /* ✅ Hides scrollbar in IE/Edge */
+}
+
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar {
+    display: none; /* ✅ Hides scrollbar in Chrome & Safari */
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    min-height: 100vh; /* Ensures body takes full height */
+}
+
+
+.full-width {
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+    margin-bottom: 20px; /* ✅ Pushes content below header */
+}
+
+
+.header-box {
+    background: rgba(255, 255, 255, 0.85); /* ✅ Light semi-transparent background */
+    padding: 10px 20px; /* ✅ Extra spacing around text */
+    max-width: 360px;
+    width: 100%; /* ✅ Full width for responsiveness */
+    white-space: nowrap; /* ✅ Prevents text wrapping */
+    text-overflow: ellipsis; /* ✅ Adds ellipsis for overflow text */
+    border-radius: 12px; /* ✅ Rounded edges for sign effect */
+    border: 2px solid rgba(255, 76, 76, 0.704); /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */ 
+    display: flex; /* ✅ Ensures the sign is only as wide as its content */
+    align-items: center; /* ✅ Centers content vertically */
+    justify-content: center; /* ✅ Centers content horizontally */
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff0303;
+}
+
+/* Circle buttons container */
+.header-buttons {
+    display: flex;
+    gap: 10px; /* Even spacing between buttons */
+    flex-wrap: nowrap;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    
+}
+
+/* Circle buttons */
+.circle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid rgba(255, 76, 76, 0.704);
+    box-shadow: 0 3px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */
+    color: #ff0303;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.circle-btn:hover {
+    opacity: 0.5;
+}
+
+
+
+/* Categories */
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.category-btn {
+    background: #ff9999; /* Light red */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.selected {
+    background: #ff1b1b; /* Darker red when selected */
+}
+
+
+.category-btn.active {
+    background: #ff1b1b;
+    color: white;
+}
+
+
+/* Ensure food image displays as 800x800 */
+.food-image {
+    width: 150px; /* Adjusted for layout */
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Food item container */
+.food-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    height: 180px; /* ✅ Set a fixed height */
+    width: 600px;
+    overflow: hidden; /* ✅ Prevents content from overflowing */
+}
+
+/* Food details section */
+.food-details {
+    flex: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* ✅ Ensures even spacing */
+    max-height: 100%; /* ✅ Prevents stretching */
+    overflow: hidden;
+}
+
+/* Food name styling */
+.food-name {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Food description styling */
+.food-desc {
+    font-size: 14px;
+    color: #555;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* ✅ Limits to 2 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Price styling */
+.food-price {
+    font-size: 16px;
+    font-weight: bold;
+    color: green;
+}
+
+/* Add to Cart button */
+.add-to-cart {
+    background: #ff5a5f;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.add-to-cart:hover {
+    background: #e0484c;
+}
+
+
+
+/* Modal linked for menufood.php */
+
+
+
+/* Ensure "Edit" & "Delete" buttons stack vertically */
+.menu-actions {
+    display: flex;
+    flex-direction: column; /* ✅ Stack buttons vertically */
+    align-items: center;
+    margin-top: 10px;
+}
+
+
+
+
+
+/* Edit Button (Yellow Theme) */
+.edit-menu-btn {
+    background: #ffc107; /* ✅ Yellow color */
+    color: black;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    display: block;
+    width: 100%;
+}
+
+.edit-menu-btn:hover {
+    background: #e0a800;
+}
+
+
+/* Delete Button (Red Theme) */
+.delete-menu-btn {
+    background: #dc3545; /* ✅ Red color */
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    display: block; /* ✅ Ensures it's under "Edit" */
+    margin-top: 5px;
+}
+
+.delete-menu-btn:hover {
+    background: #c82333;
+}
+
+
+.modal {
+    display: none; /* ✅ Ensures it's hidden on page load */
+    position: fixed;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3); /* ✅ Proper full-screen overlay */
+    backdrop-filter: blur(1.3px);
+    justify-content: center;
+    align-items: center;
+    overflow-y: hidden; /* Set overflow-y to hidden */
+}
+
+
+/* Modal Content Styling */
+.modal-content {
+    background-color: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 2px rgba(255, 0, 0, 0.854);
+    text-align: center;
+    width: fit-content; /* ✅ Prevents unnecessary empty space */
+    min-width: 600px; /* ✅ Ensures small modal stays readable */
+    max-width: 900px;
+    margin: 5% auto;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Label Styling */
+.modal-content label {
+    display: block;
+    font-weight: bold;
+    margin-top: 10px;
+    text-align: left;
+}
+
+/* Input & Textarea Styling */
+.input-field {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+/* Special Styling for Textarea */
+.textarea-field {
+    height: 80px;
+    resize: none; /* ✅ Prevent resizing */
+}
+
+/* Limit the size of the menu image inside the modal */
+.edit-menu-img {
+    width: 150px; /* ✅ Set a reasonable width */
+    height: 150px; /* ✅ Keep it square */
+    object-fit: cover; /* ✅ Ensure it keeps aspect ratio */
+    display: block; /* ✅ Prevent inline element issues */
+    margin: 10px auto; /* ✅ Center the image */
+    border-radius: 10px; /* ✅ Rounded corners */
+}
+
+
+
+
+/* Button Styling */
+.modal-buttons {
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Save Button */
+.save-btn {
+    background: #28a745; /* ✅ Green color */
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    flex: 1;
+    margin-right: 5px;
+}
+
+.save-btn:hover {
+    background: #218838;
+}
+
+/* Cancel Button */
+.cancel-btn {
+    background: #dc3545; /* ✅ Red color */
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    flex: 1;
+    margin-left: 5px;
+}
+
+.cancel-btn:hover {
+    background: #c82333;
+}
+
+.modal.show {
+    display: block !important; /* ✅ Force visibility */
+}
+
+
+.footer {
+    font-size: 12px;
+    color: #ffffff;
+    margin-top: 15px;
+    position: relative; /* ✅ Fixes overlap by placing it within normal flow */
+    text-align: center;
+}

@@ -1,0 +1,290 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f1f1f1;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+
+
+
+/* Header */
+.full-width {
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+    margin-bottom: 20px;
+}
+
+
+.header-box {
+    background: rgba(255, 255, 255, 0.85); /* ✅ Light semi-transparent background */
+    padding: 10px 20px; /* ✅ Extra spacing around text */
+    max-width: 360px;
+    width: 100%; /* ✅ Full width for responsiveness */
+    white-space: nowrap; /* ✅ Prevents text wrapping */
+    text-overflow: ellipsis; /* ✅ Adds ellipsis for overflow text */
+    border-radius: 12px; /* ✅ Rounded edges for sign effect */
+    border: 2px solid rgba(255, 76, 76, 0.704); /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */ 
+    display: flex; /* ✅ Ensures the sign is only as wide as its content */
+    align-items: center; /* ✅ Centers content vertically */
+    justify-content: center; /* ✅ Centers content horizontally */
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff0303;
+}
+
+
+/* Circle buttons container */
+.header-buttons {
+    display: flex;
+    gap: 10px; /* Even spacing between buttons */
+    flex-wrap: nowrap;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+    
+}
+
+/* Circle buttons */
+.circle-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    border: 2px solid rgba(255, 76, 76, 0.704);
+    box-shadow: 0 3px 0.4px rgba(242, 27, 27, 0.897); /* Extra deco for 3d effect */
+    color: #ff0303;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.circle-btn:hover {
+    opacity: 0.5;
+}
+
+
+
+/* Order Container */
+.order-container {
+    background: white;
+    width: 650px;
+    border-radius: 12px;
+    border: 3px solid rgb(255, 0, 0);
+    box-shadow: 0 6px 0.5px rgba(204, 20, 20, 0.827);
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 30px;
+}
+
+/* Order Header */
+.order-header {
+    background: #FF5A5F;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 15px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+/* Order List */
+.order-list {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    background: #f8f8f8;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+}
+
+.label-list{
+    display: flex;
+    color: white;
+    justify-content: space-between;
+    background: #FF5A5F;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 3px;
+}
+.label-name{
+    margin-left: 34px;
+    flex: 1.7;
+    text-align: left;
+}
+
+.label-quantity{
+    flex: 1.7;
+    text-align: center;
+}
+
+.label-price{
+    flex: 1;
+    text-align: right;
+}
+
+.label-total{
+    margin-right: 5px;
+    flex: 1.1;
+    text-align: right;
+}
+
+.item-name {
+    flex: 1.82; /* Gives more space to item names */
+    text-align: left;
+}
+
+.item-quantity {
+    margin-left: 10px;
+    flex: 1; /* Ensures equal spacing for quantity */
+    text-align: center; /* Centers quantity */
+}
+
+.item-price,
+.item-total {
+    flex: 1; /* Equal spacing */
+    text-align: right;
+}
+
+
+/* Total Price */
+.total-price {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.bold-price {
+    font-weight: bold;
+    color: #cc0000;
+}
+
+/* Payment & Dining Selection */
+.payment-method, .dine-option, .table-selection {
+    margin: 10px 0;
+    text-align: left;
+    padding: 0 20px;
+}
+
+/* Wallet Balance Display */
+.wallet-balance {
+    font-size: 16px;
+    font-weight: bold;
+    color: #007BFF; /* ✅ Admin Blue for clarity */
+    margin-bottom: 5px;
+}
+
+
+.payment-method select, .dine-option select, .table-selection select {
+    width: 100%;
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Hide Table Selection Initially */
+.hidden {
+    display: none;
+}
+
+/* Footnote Box */
+.footnote {
+    text-align: left;
+    padding: 0 20px;
+    margin-top: 15px; /* ✅ Space above Confirm Button */
+}
+
+.footnote label {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.footnote textarea {
+    width: 100%;
+    height: 120px; /* ✅ Bigger input box for better writing */
+    padding: 8px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    resize: none; /* ✅ Prevents text box resizing from breaking layout */
+}
+
+
+
+/* Confirm Button */
+.confirm-btn {
+    background: #FF5A5F;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+.confirm-btn:hover {
+    background: #e0484c;
+}
+
+.footer-text {
+    font-size: 10px;  /* Tiny but visible */
+    text-align: center;  /* Centered below the button */
+    color: #888;  /* Light grey for subtlety */
+    margin-top: 10px;  /* Some spacing from the button */
+}
+
+.footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 20px;
+    position: relative; /* ✅ Fixes overlap by placing it within normal flow */
+    text-align: center;
+}

@@ -1,0 +1,441 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar, 
+body::-webkit-scrollbar {
+    display: none; /* ✅ Hides scrollbar in Chrome & Safari */
+}
+
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ff5157;
+    backdrop-filter: blur(3px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Header */
+.full-width {
+    width: 100vw;
+    max-width: 100%;
+    margin: 0;
+    padding: 10px;
+    border-radius: 0;
+    background-color: rgba(255, 255, 255, 0.853);
+    backdrop-filter: blur(3px);
+    margin-bottom: 20px;
+}
+
+.header-box {
+    display: inline-block;
+    background: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 2px solid #66b3ff; /* ✅ Soft border to give depth */
+    box-shadow: 0 4px 0.4px #0056b3;
+}
+
+.header-box a{
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    color: #007BFF;
+}
+
+/* User Management Container */
+.user-management-container {
+    background: white;
+    width: 88vw;
+    max-width: 1500px;
+    border-radius: 12px;
+    border: 3px solid rgb(255, 0, 0);
+    box-shadow: 0 6px 0.5px rgba(204, 20, 20, 0.827);
+    overflow: hidden;
+    text-align: center;
+    padding: 20px;
+    font-size: clamp(0.8rem, 1.1vw, 1rem);
+}
+
+/* User Management Header */
+.user-management-header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 13px;
+}
+
+/* Register User Button */
+.register-user-btn {
+    display: inline-block;
+    background: #FF5A5F;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.register-user-btn:hover {
+    background: #e0484c;
+}
+
+/* Register User Button */
+.batch-upload-btn {
+    display: inline-block;
+    background: #FF5A5F;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.batch-upload-btn:hover {
+    background: #e0484c;
+}
+
+
+/* Search Bar */
+#search-bar {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 50%;
+}
+
+/* User Table */
+.user-table {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto !important; /* Fixed size */
+}
+
+.user-table tbody tr {
+    display: table-row; /* ✅ Ensures correct row alignment */
+    width: 100%;
+    height: 50px;
+}
+
+.user-table thead th {
+    text-align: center;
+    white-space: normal;
+}
+
+
+.user-table th, .user-table td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+    white-space: nowrap; /* ✅ Prevents text wrapping */
+    height: 50px;
+}
+
+
+.user-table tbody tr.hidden {
+    display: none !important; /* ✅ Completely hides filtered rows */
+}
+
+
+
+/* Password Field */
+.password-field {
+    width: 90%; /* ✅ Allows full password visibility */
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 16px;
+    padding: 5px;
+    white-space: nowrap; /* ✅ Prevents text from wrapping */
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Toggle Password Button */
+.toggle-password {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+
+/* Edit User Button */
+.edit-user-btn {
+    background: #FFC107;  /* Yellow */
+    color: black;
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 3px;
+}
+
+/* Hover effect */
+.edit-user-btn:hover {
+    background: #E0A800; /* Darker Yellow */
+}
+
+
+
+/* Terminate Button */
+.terminate-btn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.terminate-btn:hover {
+    background: darkred;
+}
+
+
+/* Make Admin Button*/
+.make-admin-btn {
+    background: rgb(49, 49, 255); 
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 3px;
+}
+
+/* Hover effect */
+.make-admin-btn:hover {
+    background: rgb(9, 9, 182);
+}
+
+
+/* Remove Admin Button */
+.remove-admin-btn {
+    background: orange;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 3px;
+}
+
+/* Hover effect */
+.remove-admin-btn:hover {
+    background: darkorange;
+}
+
+
+/* Change Wallet Balance Button */
+.change-wallet-btn {
+    background: #15ff92; 
+    color: rgb(0, 0, 0);
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 3px;
+}
+
+/* Hover effect */
+.change-wallet-btn:hover {
+    background: rgb(14, 156, 104);
+}
+
+
+/* Fullscreen Modal Background */
+.modal {
+    display: none; /* ✅ Ensures it's hidden on page load */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3); /* ✅ Proper full-screen overlay */
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+/* Centered Modal Box */
+.modal-content {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 2px rgba(255, 0, 0, 0.854);
+    text-align: center;
+    width: fit-content; /* ✅ Prevents unnecessary empty space */
+    min-width: 400px; /* ✅ Ensures small modal stays readable */
+    max-width: 600px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Modal Form Fields */
+.modal-content label {
+    display: block;
+    font-weight: bold;
+    margin: 10px 0 5px;
+}
+
+.modal-content input {
+    font-size: 18px;
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Input Field */
+#newWalletBalance {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#editUserModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3); 
+    backdrop-filter: blur(3px);
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+/* Modal Button Container */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 15px;
+    gap: 10px; /* ✅ Adds space between buttons */
+}
+
+/* Cancel Button */
+.cancel-btn {
+    background: rgb(242, 20, 20);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+}
+
+/* Confirm Button */
+.confirm-btn {
+    background: green;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    flex: 1;
+    text-align: center;
+}
+
+.cancel-btn:hover {
+    background: darkgray;
+}
+
+.confirm-btn:hover {
+    background: darkgreen;
+}
+
+
+/*User table column adjustment individual*/
+
+.user-table th:nth-child(1), /* User ID */
+.user-table td:nth-child(1) {
+    width: 5%;
+}
+
+.user-table th:nth-child(2), /* Name */
+.user-table td:nth-child(2) {
+    width: 10%;
+}
+
+.user-table th:nth-child(3), /* Phone Number */
+.user-table td:nth-child(3) {
+    width: 9%;
+}
+
+.user-table th:nth-child(4), /* Password */
+.user-table td:nth-child(4) {
+    width: 15%;
+}
+
+.user-table th:nth-child(5), /* Account Type */
+.user-table td:nth-child(5) {
+    width: 10%;
+}
+
+.user-table th:nth-child(6), /* Wallet Balance */
+.user-table td:nth-child(6) {
+    width: 10%;
+}
+
+.user-table th:nth-child(7), /* Actions */
+.user-table td:nth-child(7) {
+    width: 10%;
+    white-space: normal;
+}
+
+.footer {
+    font-size: 12px;
+    color: #666;
+    margin-top: 15px;
+    position: relative; /* ✅ Fixes overlap by placing it within normal flow */
+    text-align: center;
+}
